@@ -74,6 +74,8 @@ public class AvasPlayer {
         }catch(Throwable e){ Log.w(TAG,"play "+src,e); restoreVolume(); }
     }
 
+    public synchronized boolean isPlaying(){ try{ return mp!=null && mp.isPlaying(); }catch(Throwable e){ return false; } }
+
     public synchronized void stop(){
         if(mp!=null){ try{mp.stop();}catch(Throwable e){} try{mp.release();}catch(Throwable e){} mp=null; }
         restoreVolume();

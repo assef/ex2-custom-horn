@@ -28,7 +28,7 @@ public class BubbleService extends Service {
     WindowManager.LayoutParams lp;
     boolean expanded=false;
     int screenW;
-    int slotCount=0; String singleSid=null;
+    int slotCount=0; String singleSid=null; String playingSid=null;
 
     int px(float dp){ return Math.round(dp*Store.UI_DPI/160f); }
 
@@ -57,7 +57,7 @@ public class BubbleService extends Service {
             final int idx=s[0]; final String sid=Store.btnSound(this,idx);
             TextView b=circle(px(64), Store.btnColor(this,idx), Store.btnEmoji(this,idx), 26);
             LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(px(64),px(64)); blp.setMargins(px(6),0,px(6),0); b.setLayoutParams(blp);
-            b.setOnClickListener(v->{ AvasPlayer.I.playId(sid); bump(v); collapse(); });
+            b.setOnClickListener(v->{ bump(v); toggleSound(sid); });
             fan.addView(b);
         }
 
@@ -109,9 +109,15 @@ public class BubbleService extends Service {
         });
     }
 
-    /** 1 som = a bolha é o gatilho (toca direto). 2+ = abre/fecha o leque. 0 = nada. */
+    /** Mesmo som tocando → para; som diferente → troca. */
+    void toggleSound(String sid){
+        if(sid==null || sid.isEmpty()) return;
+        if(AvasPlayer.I.isPlaying() && sid.equals(playingSid)){ AvasPlayer.I.stop(); playingSid=null; }
+        else { AvasPlayer.I.playId(sid); playingSid=sid; }
+    }
+    /** 1 som = a bolha é o gatilho (toca/para o mesmo); 2+ = abre/fecha o leque; 0 = nada. */
     void onBubbleTap(){
-        if(slotCount==1){ AvasPlayer.I.playId(singleSid); }
+        if(slotCount==1){ toggleSound(singleSid); }
         else if(slotCount>=2){ if(expanded) collapse(); else expand(); }
     }
     void expand(){
