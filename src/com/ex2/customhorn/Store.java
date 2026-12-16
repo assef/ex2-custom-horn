@@ -89,6 +89,8 @@ public class Store {
     public static void setBtnEmoji(Context c, int i, String e){ prefs(c).edit().putString("btnemoji"+i, e).apply(); }
     public static int hornVol(Context c){ return prefs(c).getInt("horn_vol", 90); }
     public static void setHornVol(Context c, int v){ prefs(c).edit().putInt("horn_vol", v).apply(); }
+    public static boolean previewExternal(Context c){ return prefs(c).getBoolean("preview_external", false); }
+    public static void setPreviewExternal(Context c, boolean e){ prefs(c).edit().putBoolean("preview_external", e).apply(); }
     public static int bubbleColor(Context c){ return prefs(c).getInt("bubble_color", 0xFF1E88E5); }
     public static void setBubbleColor(Context c, int col){ prefs(c).edit().putInt("bubble_color", col).apply(); }
     public static boolean floatersOn(Context c){ return prefs(c).getBoolean("floaters_on", false); }

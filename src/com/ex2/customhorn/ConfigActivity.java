@@ -94,6 +94,15 @@ public class ConfigActivity extends Activity {
         root.addView(vc);
         root.addView(ui.footnote("Sobe o volume do AVAS só durante o som e restaura depois (não mexe no alerta de pedestre)."));
 
+        // ----- prévia -----
+        root.addView(ui.sectionHeader("Prévia"));
+        LinearLayout pc=ui.card();
+        IosToggle psw=new IosToggle(this, t.green, t.separator); psw.setChecked(Store.previewExternal(this),false);
+        psw.setOnToggle(on-> Store.setPreviewExternal(this,on));
+        pc.addView(ui.row("Prévia no alto-falante externo", psw));
+        root.addView(pc);
+        root.addView(ui.footnote("Ligado: a prévia toca no alto-falante externo (AVAS), como a buzina. Desligado: toca no som interno do carro, como você ouve música. Os botões da buzina tocam sempre no externo."));
+
         root.addView(ui.sectionHeader("Importar da USB"));
         LinearLayout ic=ui.card();
         ic.addView(ui.controlRow(pillBtn("Importar áudios agora", v-> doImport())));

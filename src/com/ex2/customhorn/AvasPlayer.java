@@ -36,24 +36,35 @@ public class AvasPlayer {
     }
 
     static AudioAttributes avasAttrs(){ return new AudioAttributes.Builder().setUsage(USAGE_AVAS).build(); }
+    static AudioAttributes mediaAttrs(){ return new AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build(); }
 
+    // Buzina: sempre no alto-falante EXTERNO (AVAS).
     public void playId(String id){
         if(id==null || id.isEmpty()) return;
-        if(id.startsWith("f:")) playFile(id.substring(2));
-        else if(id.startsWith("u:")) playUrl(id.substring(2));
+        if(id.startsWith("f:")) play(id.substring(2), false, true);
+        else if(id.startsWith("u:")) play(id.substring(2), true, true);
+    }
+    public synchronized void playFile(String path){ play(path, false, true); }
+    public synchronized void playUrl(String url){ play(url, true, true); }
+
+    // Prévia: externo (AVAS) ou interno (cabine), conforme a preferência (padrão interno).
+    public synchronized void previewUrl(String url){ play(url, true, Store.previewExternal(app)); }
+    public synchronized void previewFile(String path){ play(path, false, Store.previewExternal(app)); }
+    public void previewId(String id){
+        if(id==null || id.isEmpty()) return;
+        if(id.startsWith("f:")) previewFile(id.substring(2));
+        else if(id.startsWith("u:")) previewUrl(id.substring(2));
     }
 
-    public synchronized void playFile(String path){ play(path, false); }
-    public synchronized void playUrl(String url){ play(url, true); }
-
-    void play(final String src, boolean stream){
+    void play(final String src, boolean stream, final boolean external){
         stop();
         try{
-            applyVolume();
+            if(external) applyVolume();
             MediaPlayer m=new MediaPlayer();
-            m.setAudioAttributes(avasAttrs());
+            m.setAudioAttributes(external ? avasAttrs() : mediaAttrs());
             m.setDataSource(src);
-            float v=vol01();
+            final float v = external ? vol01() : 1f;   // interno: usa o volume de mídia do carro
             m.setOnPreparedListener(p->{ try{ p.setVolume(v,v); }catch(Throwable e){} p.start(); });
             m.setOnCompletionListener(p->{ try{p.release();}catch(Throwable e){} if(mp==p) mp=null; restoreVolume(); });
             m.setOnErrorListener((p,w,x)->{ try{p.release();}catch(Throwable e){} if(mp==p) mp=null; restoreVolume(); return true; });

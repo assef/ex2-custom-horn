@@ -112,7 +112,7 @@ public class MainActivity extends Activity {
                 :"Toque = prévia · segure = salvar  ·  "+results.size()+" resultados");
         List<View> tiles=new ArrayList<>();
         for(final MyInstants.Result r: results){
-            tiles.add(tile(r.name, parseColor(r.color,0xFF1E88E5), () -> AvasPlayer.I.playUrl(r.mp3), () -> saveResult(r)));
+            tiles.add(tile(r.name, parseColor(r.color,0xFF1E88E5), () -> AvasPlayer.I.previewUrl(r.mp3), () -> saveResult(r)));
         }
         layoutGrid(tiles);
     }
