@@ -41,8 +41,18 @@ public class ConfigActivity extends Activity {
     }
     @Override protected void onResume(){ super.onResume(); buildUi(); }
 
+    void goHome(){
+        Intent i=new Intent(this, MainActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(i); finish();
+    }
+    @Override public void onBackPressed(){ goHome(); }
+
     void buildUi(){
         root.removeAllViews();
+        TextView back=new TextView(this); back.setText("‹  Principal"); back.setTextColor(t.blue); back.setTextSize(TypedValue.COMPLEX_UNIT_SP,17);
+        back.setPadding(0,0,ui.dp(8),ui.dp(6)); back.setOnClickListener(v-> goHome());
+        root.addView(back);
         root.addView(ui.largeTitle("Configurações"));
 
         root.addView(ui.sectionHeader("Bolha flutuante"));
