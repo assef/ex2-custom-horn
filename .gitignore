@@ -1,0 +1,10 @@
+# build artifacts
+obj/
+*.apk
+*.apk.idsig
+*.dex
+compiled_res.zip
+base.apk
+unsigned.apk
+aligned.apk
+.DS_Store
