@@ -10,6 +10,16 @@ Buzina customizada / soundboard no **alto-falante externo (AVAS)** do Geely EX2 
 - 🫧 **Bolha flutuante** com até 3 botões por cima de qualquer app — cor e emoji configuráveis por botão. Com 1 só som, a própria bolha é o gatilho.
 - 🔊 **Controle de volume**: sobe o volume do AVAS só durante o som e restaura depois (não mexe no alerta de pedestre).
 
+## ⚠️ Uso consciente
+
+Este app é feito para **brincadeiras e diversão**. **Não** deve ser usado para:
+
+- brigas de trânsito ou provocar/intimidar outros motoristas e pedestres;
+- **simular viaturas, sirenes ou veículos de emergência** (polícia, ambulância, bombeiros) — além de perigoso, é crime;
+- qualquer uso que atrapalhe, assuste ou coloque alguém em risco.
+
+O alto-falante externo tem uso definido por lei (ver arts. 227–229 do CTB). **Não nos responsabilizamos** por multas, infrações, acidentes ou qualquer consequência do uso. Use com sabedoria e bom senso.
+
 ## Requisitos
 
 Funciona **apenas no Geely EX2 com a central desbloqueada** — é um app de sistema (assinado com a chave de plataforma). O desbloqueio da central é feito pela **[sapodrive.com](https://sapodrive.com)**.
